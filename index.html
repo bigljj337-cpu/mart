@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛒 즐거운 마트 장보기</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- 진행률 게이지바 -->
+        <header class="progress-header hidden" id="progressHeader">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="stage-title" id="stageTitle">1단계: 마트 들어가기</div>
+        </header>
+
+        <main id="stageContainer" class="hidden">
+            <!-- Stage 1: 마트 문 열기 -->
+            <section class="stage active" id="stage1" data-step="1">
+                <h2>마트에 도착했어요!</h2>
+                <div class="scene door-scene">
+                    <div class="door-frame">
+                        <div class="sliding-door left-door" id="st1-doorL"></div>
+                        <div class="sliding-door right-door" id="st1-doorR"></div>
+                        <button class="btn action-btn pulse door-open-btn" id="st1-openBtn">문 열기 👐</button>
+                        <div class="mart-inside text-center">
+                            🛒<br>동천 마트
+                        </div>
+                    </div>
+                </div>
+                <!-- 하단 지시 / 액션 -->
+                <div class="action-area">
+                    <p>문의 정중앙에 있는 버튼을 눌러 들어가 볼까요?</p>
+                </div>
+            </section>
+
+            <!-- Stage 2: 인사하기 -->
+            <section class="stage hidden" id="stage2" data-step="2">
+                <h2>사장님께 인사해요!</h2>
+                <div class="scene greeting-scene">
+                    <div class="character-owner">👨‍💼</div>
+                    <div class="speech-bubble">어서오세요! 동천마트입니다.</div>
+                </div>
+                <div class="action-area">
+                    <p>우리를 반겨주시는 사장님께 인사해볼까요?</p>
+                    <button class="btn action-btn" id="st2-greetBtn">"안녕하세요!" 🙇</button>
+                </div>
+            </section>
+
+            <!-- Stage 3: 쇼핑 도구 선택 -->
+            <section class="stage hidden" id="stage3" data-step="3">
+                <h2>무엇을 끌고 갈까요?</h2>
+                <div class="scene tools-scene">
+                    <div class="tool-option" data-tool="cart" tabindex="0">
+                        <div class="icon">🛒</div>
+                        <div>쇼핑 카트</div>
+                    </div>
+                    <div class="tool-option" data-tool="basket" tabindex="0">
+                        <div class="icon">🧺</div>
+                        <div>장바구니</div>
+                    </div>
+                </div>
+                <div class="action-area">
+                    <p>물건을 많이 살 때는 카트, 조금 살 때는 장바구니가 편해요!</p>
+                </div>
+            </section>
+
+            <!-- Stage 4: 물건 구매하기 -->
+            <section class="stage hidden" id="stage4" data-step="4">
+                <h2>필요한 물건을 찾아서 담아주세요!</h2>
+                
+                <div class="shopping-layout">
+                    <!-- 심부름 목록 -->
+                    <aside class="mission-checklist">
+                        <h3>📋 쇼핑 목록</h3>
+                        <ul id="shoppingList">
+                            <li data-item="ramen" class="pending"><span class="emoji">🍜</span> <span class="name">라면</span> <span class="price">2,000원</span></li>
+                            <li data-item="snack" class="pending"><span class="emoji">🍪</span> <span class="name">과자</span> <span class="price">1,200원</span></li>
+                            <li data-item="onion" class="pending"><span class="emoji">🧅</span> <span class="name">양파(1개)</span> <span class="price">1,000원</span></li>
+                            <li data-item="greenonion" class="pending"><span class="emoji">🌿</span> <span class="name">파(1단)</span> <span class="price">1,000원</span></li>
+                        </ul>
+                        <div class="total-predict">총: 5,200원 예상</div>
+                    </aside>
+
+                    <!-- 진열대 -->
+                    <div class="shelves">
+                        <!-- 오답 포함 8개 항목 -->
+                        <div class="shelf">
+                            <div class="shelf-item" data-id="ramen"><span class="emoji">🍜</span><br>라면<br>2,000원</div>
+                            <div class="shelf-item decoy" data-id="apple"><span class="emoji">🍎</span><br>사과<br>1,200원</div>
+                            <div class="shelf-item" data-id="snack"><span class="emoji">🍪</span><br>과자<br>1,200원</div>
+                            <div class="shelf-item decoy" data-id="tissue"><span class="emoji">🧻</span><br>휴지<br>3,000원</div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="shelf">
+                            <div class="shelf-item decoy" data-id="milk"><span class="emoji">🥛</span><br>우유<br>1,500원</div>
+                            <div class="shelf-item" data-id="onion"><span class="emoji">🧅</span><br>양파<br>1,000원</div>
+                            <div class="shelf-item decoy" data-id="carrot"><span class="emoji">🥕</span><br>당근<br>800원</div>
+                            <div class="shelf-item" data-id="greenonion"><span class="emoji">🌿</span><br>파<br>1,000원</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-area fixed-bottom flex-row">
+                    <!-- 내 카트/장바구니 표시 영역 -->
+                    <div class="my-cart-zone" id="myCartZone">
+                        <div class="cart-icon" id="purchasedIcon">🛒</div>
+                        <div class="cart-contents" id="cartContents"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stage 5: 지갑 확인 -->
+            <section class="stage hidden" id="stage5" data-step="5">
+                <h2>내 지갑을 확인해볼까요?</h2>
+                <div class="scene wallet-scene">
+                    <div class="wallet-pocket">
+                        <div class="money-item cash" id="cashItem">
+                            <div class="amount">10,000</div>
+                            <div class="unit">원</div>
+                        </div>
+                        <div class="money-item card" id="cardItem">
+                            <div class="chip"></div>
+                            <div class="brand">체크카드</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-area">
+                    <p>우리에게는 10,000원짜리 지폐 1장과 체크카드가 있어요!</p>
+                    <button class="btn action-btn pulse" id="st5-nextBtn">확인 완료! 계산대로 가기 🚶</button>
+                </div>
+            </section>
+
+            <!-- Stage 6: 계산 방법 선택 및 계산 -->
+            <section class="stage hidden" id="stage6" data-step="6">
+                <h2>어떻게 계산할까요?</h2>
+                
+                <!-- 깜짝 계산 퀴즈 -->
+                <div id="st6-quizMode" class="quiz-view">
+                    <h3>🤔 깜짝 수학 퀴즈!</h3>
+                    <p>우리가 담은 물건들의 가격을 모두 더하면 얼마일까요?</p>
+                    <div class="quiz-items">
+                        라면(2,000) + 과자(1,200) + 양파(1,000) + 파(1,000)
+                    </div>
+                    <div class="calc-wrapper">
+                        <div class="calc-display" id="calcDisplay">0</div>
+                        <div class="calc-keys">
+                           <button class="calc-key">7</button><button class="calc-key">8</button><button class="calc-key">9</button><button class="calc-key op">+</button>
+                           <button class="calc-key">4</button><button class="calc-key">5</button><button class="calc-key">6</button><button class="calc-key op">-</button>
+                           <button class="calc-key">1</button><button class="calc-key">2</button><button class="calc-key">3</button><button class="calc-key op">=</button>
+                           <button class="calc-key clear">C</button><button class="calc-key">0</button><button class="calc-key action" id="calcSubmit" style="grid-column: span 2; font-size:1.1rem;">정답 확인 💡</button>
+                        </div>
+                    </div>
+                    <button class="btn pay-btn mt-20" id="skipQuizBtn">너무 어려워요 (패스하기 🏃)</button>
+                </div>
+
+                <!-- 선택 화면 -->
+                <div id="st6-chooseMode" class="split-choice hidden">
+                    <div class="choice-card" id="st6-cashierBtn">
+                        <div class="icon">👩‍💼</div>
+                        <h3>점원이 있는 계산대</h3>
+                        <p>직원분께 물건을 드리고 계산해요.</p>
+                    </div>
+                    <div class="choice-card" id="st6-kioskBtn">
+                        <div class="icon">🖥️</div>
+                        <h3>무인 계산대</h3>
+                        <p>내가 직접 바코드를 찍고 계산해요.</p>
+                    </div>
+                </div>
+
+                <!-- 모드 A: 점원 계산 -->
+                <div id="st6-cashierMode" class="hidden checkout-mode">
+                    <div class="cashier-view">
+                        <div class="clerk">👩‍💼<br>"총 5,200원 입니다."</div>
+                        <div class="belt" id="beltCashier">
+                            <!-- 물건 배치 -->
+                        </div>
+                        <div class="payment-methods">
+                            <button class="btn pay-btn" id="payCashBtn">💵 지폐(10,000원) 내기</button>
+                            <button class="btn pay-btn" id="payCardBtn">💳 카드결제 하기</button>
+                        </div>
+                        <!-- 거스름돈 반환 영역 -->
+                        <div id="st6-changeArea" class="hidden change-area">
+                            거스름돈 나오는 곳: <strong id="st6-changeText"></strong>
+                            <button class="btn action-btn pulse mt-10" id="st6-takeChangeBtn">챙기기 🤲</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 모드 B: 무인 계산대 -->
+                <div id="st6-kioskMode" class="hidden checkout-mode">
+                    <div class="kiosk-view">
+                        <div class="screen" id="kioskScreen">
+                            바코드 스캐너를 터치해서<br>물건을 찍어주세요!
+                            <div class="scan-amount" id="kioskAmount">현재: 0원</div>
+                        </div>
+                        <div class="scanner pulse" id="scannerZone">바코드 스캐너 (터치)</div>
+                        <div class="items-to-scan" id="kioskItems">
+                            <!-- 담은 물건들이 나열됨 -->
+                        </div>
+                        
+                        <div id="st6-kioskPayArea" class="hidden">
+                            <p>총 5,200원을 결제해 주세요.</p>
+                            <div class="payment-methods">
+                                <button class="btn pay-btn" id="payKioskCashBtn">💵 지폐(10,000원) 넣기</button>
+                                <button class="btn pay-btn" id="payKioskCardBtn">💳 카드로 계산</button>
+                            </div>
+                        </div>
+
+                        <!-- 카드 결제 투입 액션 -->
+                        <div id="kioskCardAction" class="hidden action-area">
+                            <div class="kiosk-machine-slot" id="kioskSlot">단말기 카드 슬롯 🔽</div>
+                            <div class="kiosk-my-card pulse" id="kioskMyCard">💳 체크카드 (드래그 할 필요 없이 터치하세요!)</div>
+                        </div>
+
+                        <!-- 거스름돈 반환 영역 -->
+                        <div id="st6-kioskChangeArea" class="hidden change-area">
+                            거스름돈 반환구: <strong id="st6-kioskChangeText"></strong>
+                            <button class="btn action-btn pulse mt-10" id="st6-kioskTakeChangeBtn">챙기기 🤲</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stage 7: 줄 서기 -->
+            <section class="stage hidden" id="stage7" data-step="7">
+                <h2>차례를 기다려요</h2>
+                <div class="scene queue-scene">
+                    <div class="counter-desk">나가는 곳 🚪</div>
+                    <div class="line queue">
+                        <div class="person npc" id="q-npc1">👩</div>
+                        <div class="person npc" id="q-npc2">👴</div>
+                        <div class="person me" id="q-me">👦(나)</div>
+                    </div>
+                </div>
+                <div class="action-area">
+                    <p id="st7-desc">계산하고 나가는 길이에요. 앞사람이 천천히 가고 있으니 기다려주세요!</p>
+                    <button class="btn action-btn" id="st7-waitBtn">기다리기 ⏱️</button>
+                </div>
+            </section>
+
+            <!-- Stage 8: 장바구니 보관 -->
+            <section class="stage hidden" id="stage8" data-step="8">
+                <h2>물건 가져가기</h2>
+                <div class="scene packing-scene">
+                    <div class="belt left">
+                        <h4>계산 완료된 물건</h4>
+                        <div id="paidItemsContainer" class="items-pile"></div>
+                    </div>
+                    <div class="eco-bag-area right" id="ecoBagZone">
+                        <h4>내 장바구니에 담기</h4>
+                        <div class="eco-bag">🛍️</div>
+                    </div>
+                </div>
+                <div class="action-area">
+                    <p>비닐봉지 대신 가져온 예쁜 친환경 장바구니에 물건들을 쏙쏙 터치해서 넣어보세요!</p>
+                </div>
+            </section>
+
+            <!-- Stage 9: 인사하기 -->
+            <section class="stage hidden" id="stage9" data-step="9">
+                <h2>마무리 인사하기</h2>
+                <div class="scene greeting-scene">
+                    <div class="character-owner">👨‍💼</div>
+                    <div class="speech-bubble">안녕히 가세요! 다음에 또 오세요.</div>
+                </div>
+                <div class="action-area">
+                    <p>물건을 다 샀으니 나갈 때도 인사를 해볼까요?</p>
+                    <button class="btn action-btn" id="st9-byeBtn">"안녕히 계세요!" 👋</button>
+                </div>
+            </section>
+
+            <!-- Stage 10: 문 열고 나가기 -->
+            <section class="stage hidden" id="stage10" data-step="10">
+                <h2>집으로 돌아가요!</h2>
+                <div class="scene door-scene back-view">
+                    <div class="door-frame">
+                        <div class="sliding-door left-door closed" id="st10-doorL"></div>
+                        <div class="sliding-door right-door closed" id="st10-doorR"></div>
+                        <div class="mart-outside text-center">
+                            ☀️<br>즐거운 집으로!
+                        </div>
+                    </div>
+                </div>
+                <!-- 하단 지시 / 액션 -->
+                <div class="action-area">
+                    <p>자동문을 열고 즐겁게 집으로 출발합시다!</p>
+                    <button class="btn action-btn pulse" id="st10-exitBtn">문 열고 나가기 🚶‍♂️</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- 타이틀 / 시작 스크린 -->
+        <div id="startScreen" class="overlay">
+            <div class="greeting-box">
+                <h1 class="bounce-in">🛒 마트 장보기 모험 🛒</h1>
+                <p>특수학교 친구들을 위한 재미있는 장보기 체험!<br>모두 준비되었나요?</p>
+                <button id="startGameBtn" class="btn primary-btn pulse" style="font-size: 2rem; margin-top:20px;">출발하기! 🚀</button>
+            </div>
+        </div>
+
+        <!-- 칭찬 및 피드백 오버레이 -->
+        <div id="feedbackOverlay" class="overlay transparent-overlay hidden">
+            <div class="feedback-card" id="feedbackCard">
+                <div class="feedback-icon" id="feedbackIcon">🎊</div>
+                <h2 id="feedbackMsg">참 잘했어요!</h2>
+                <p id="feedbackDesc">완벽합니다.</p>
+                <button id="nextStageBtn" class="btn primary-btn pulse mt-20">다음 단계로 ➡️</button>
+            </div>
+        </div>
+    </div>
+    
+    <canvas id="confettiCanvas" class="overlay-canvas"></canvas>
+    
+    <script src="./script.js"></script>
+</body>
+</html>
